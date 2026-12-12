@@ -21,7 +21,11 @@ Significant Fushi modifications:
 - extension APKs uploaded once per process and named by SHA-256 digest
   instead of sent as base64 with every call;
 - request bodies read by Content-Length instead of NanoHTTPD temp files;
-- page and cover images relayed to the host as they arrive (chunked).
+- page and cover images relayed to the host as they arrive (chunked);
+- android.graphics.Rect given the AOSP geometry API (set/setEmpty/isEmpty/
+  width/height/centre/sort/offset/inset/contains/intersect/intersects/
+  setIntersect/union/equals) that extensions compiled against the real SDK
+  call at runtime.
 
 Corresponding Source for shipped binaries is upstream_src/ plus
 server-build.gradle.patch plus overlay/, all in this directory. The build

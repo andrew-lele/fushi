@@ -59,6 +59,10 @@ const List<String> _overlayOverridesUpstream = <String>[
   'server/src/test/kotlin/mextensionserver/impl/ExtensionInstanceCacheTest.kt',
   // manga-18b：页图代理边收边转，不再整张读进内存才回响应头。
   'server/src/main/kotlin/mextensionserver/controller/ImageProxyHandler.kt',
+  // BUG-6055：桌面 sidecar 的 android.graphics.Rect 只有字段和 getWidth/getHeight，
+  // 扩展对着真 android.jar 编译、运行期解析，缺一个方法就是 NoSuchMethodError
+  // （gigaviewer 的 #scramble 每块都调 set(IIII)，整类打乱页在桌面全 500）。
+  'AndroidCompat/src/main/java/android/graphics/Rect.java',
 ];
 
 /// overlay 里 Fushi 新增、上游没有的文件。
@@ -76,6 +80,9 @@ const List<String> _overlayNewFiles = <String>[
   'server/src/main/kotlin/mextensionserver/controller/BridgeRequests.kt',
   // manga-18b：页图 / 封面的流式转发。
   'server/src/main/kotlin/mextensionserver/controller/StreamingImageResponse.kt',
+  // BUG-6055：补上的 Rect 几何语义（空矩形在 intersect/intersects/union 里的
+  // AOSP 规则、倒序 sort、负 inset 外扩），上游没有这个测试。
+  'server/src/test/kotlin/mextensionserver/androidcompat/RectTest.kt',
 ];
 
 String _read(String path) => File(path).readAsStringSync();
