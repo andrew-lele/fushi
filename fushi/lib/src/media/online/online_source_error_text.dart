@@ -107,7 +107,11 @@ String describeOnlineSourceErrorText(String rawError) {
   final String raw = rawError.trim();
   final String lower = raw.toLowerCase();
   if (_shimMissingMarker.hasMatch(raw)) {
-    final String signature = _shimMissingMember.firstMatch(raw)?.group(1)?.trim() ?? '';
+    // 只吃标点就当没签名：旧 sidecar / 只有类型时原文可能是 `...SHIM_MISSING): `，
+    // 正则会把那个冒号当成成员名（实测），拼出来就是「该来源需要 :」。
+    final String signature = (_shimMissingMember.firstMatch(raw)?.group(1) ?? '')
+        .replaceFirst(RegExp(r'^[\s:]+'), '')
+        .trim();
     // 没有签名（旧 sidecar / 只有 LinkageError 类型）就退回通用文案，不要拼出半句话。
     return signature.isEmpty
         ? t.online_source_error_generic
