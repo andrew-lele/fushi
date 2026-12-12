@@ -83,6 +83,12 @@ const List<String> _overlayNewFiles = <String>[
   // BUG-6055：补上的 Rect 几何语义（空矩形在 intersect/intersects/union 里的
   // AOSP 规则、倒序 sort、负 inset 外扩），上游没有这个测试。
   'server/src/test/kotlin/mextensionserver/androidcompat/RectTest.kt',
+  // BUG-6055：真扩展 dex 抽出的 android.* 引用夹具 + 它与 anime 宿主 ABI 共用的解析器
+  // （stub jar 故意不收 AndroidCompat 已有的类，所以侧车实现过的类少一个成员就是
+  // NoSuchMethodError；夹具把这条规则钉死在 :server:test 里）。
+  'server/src/test/kotlin/mextensionserver/androidcompat/AbiRefs.kt',
+  'server/src/test/kotlin/mextensionserver/androidcompat/AndroidCompatAbiTest.kt',
+  'server/src/test/resources/androidcompat-abi-refs.txt',
 ];
 
 String _read(String path) => File(path).readAsStringSync();

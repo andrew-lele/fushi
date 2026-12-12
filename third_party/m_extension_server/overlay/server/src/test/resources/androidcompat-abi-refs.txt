@@ -1,0 +1,110 @@
+# Members that real Mihon/Keiyoushi extension APKs link against from `android.*` and that the
+# desktop sidecar's AndroidCompat shim is responsible for providing. Extracted 2026-12-12 by parsing
+# the dex method_ids / field_ids only -- no extension code was run:
+#   keiyoushi store, release APKs (v1.6.x), sha256[:16]:
+#   - MangaDex (v1.6.7, mangadex): 66df6c4bd4b948d4fd1300e8a91d662710d7ad40702ced0b913f1a126cfa3e27
+#   - MangaFire (v1.6.41, mangafire): ef08145e215f907f62268085e841b377249f714c4ff4df12fcf26adb539d51b2
+#   - Asura Scans (v1.6.72, asurascans): e766ecda324dba43a38c517a808bbe5ffddad5413f8552fcc009516e7d6aa0ce
+#   - Mangakakalot (v1.6.32, mangakakalot): 43c3c25a9b7542e0ca340bb62043127ab7e0beb9dd3b92fc370b933c9d781fe7
+#   - MangaPill (v1.6.1, mangapill): 132d51f496ea6ffbba3b6b40bb30c44e9bc88247bc2f4e64b8817bab23cd9f93
+#   - TCB Scans (v1.6.1, tcbscans): 4febce1f489c6b41dd4216faa007edcaaa58ff26ef208e8d6122e40882f8989e
+#   - Weeb Central (v1.6.28, weebcentral): 867346fa140a6d0960908ecc5f672098fd8e5ad83d4dcb5724a21818a1772d7b
+#   - Comic Border (v1.6.3, comicborder): 379217c50648eb45a921117dd6b0e55d1a1c4397838701497fdca6594eecf0e2
+#   - Comic Days (v1.6.2, comicdays): a3ac2e6b400dabea6cf598c995d80dc6a782e110a4d765b8e9ff840eccaffffc
+#   - Comic Gardo (v1.6.2, comicgardo): 6edcee2264236a2837aac62d6602c8780c27e6053ddfb2702fb2b322499b58ba
+#   - Comic Trail (v1.6.2, comictrail): a16b9682d6ee702d251deec92cfba6cf80e1017b75a2fb524117307e54fc645b
+#   - MAGCOMI (v1.6.2, magcomi): 75d6b1c49d99241309545edf37c7fde0ade6db05fe95b1b85f76d86c2f192aa0
+#   - Shonen Jump+ (v1.6.3, shonenjumpplus): f4807a02198b4796409dc4e8116b31d5ac3ed460b3eeeba3171223b1bf318035
+#
+# Why this fixture exists (BUG-6055): a dex links by descriptor, and AndroidCompat reimplements the
+# SDK subset the sidecar needs. Suwayomi's `android-jar` stub artifact deliberately ships no class
+# that AndroidCompat defines (there is no `Rect.class` in it), so for every class covered here the
+# shim is the ONLY implementation on the runtime classpath: a missing member is a NoSuchMethodError
+# on the first extension that links it. gigaviewer's #scramble called `Rect.set(int,int,int,int)`;
+# the shim had only the fields and getWidth/getHeight, so every scrambled page answered HTTP 500
+# until the shim grew the geometry API.
+#
+# Owners the shim does NOT implement (Activity, Resources, TextView, Point, DisplayMetrics,
+# LocaleList, the WebView callback types -- 27 refs of the same 104-ref corpus) resolve out of that
+# stub jar instead: the API is always there, the body throws `RuntimeException: Stub!`. They are not
+# pinned here, because pinning them would only assert that a stub jar is a stub jar. Implementing
+# such a class in AndroidCompat moves its refs into this file (that is what BUG-6055 did for Rect).
+#
+# Format: M <owner>-><name><descriptor> | F <owner>-><name>:<type>
+F Landroid/content/pm/ApplicationInfo;->dataDir:Ljava/lang/String;
+F Landroid/graphics/Bitmap$CompressFormat;->JPEG:Landroid/graphics/Bitmap$CompressFormat;
+F Landroid/graphics/Bitmap$CompressFormat;->WEBP:Landroid/graphics/Bitmap$CompressFormat;
+F Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
+F Landroid/os/Build$VERSION;->RELEASE:Ljava/lang/String;
+F Landroid/os/Build$VERSION;->SDK_INT:I
+M Landroid/content/Context;->getApplicationInfo()Landroid/content/pm/ApplicationInfo;
+M Landroid/content/Context;->getCacheDir()Ljava/io/File;
+M Landroid/content/Context;->getPackageName()Ljava/lang/String;
+M Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
+M Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
+M Landroid/content/Intent;-><init>()V
+M Landroid/content/Intent;->getData()Landroid/net/Uri;
+M Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+M Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
+M Landroid/content/SharedPreferences$Editor;->apply()V
+M Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
+M Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+M Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+M Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
+M Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+M Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+M Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+M Landroid/content/SharedPreferences;->getStringSet(Ljava/lang/String;Ljava/util/Set;)Ljava/util/Set;
+M Landroid/graphics/Bitmap;->compress(Landroid/graphics/Bitmap$CompressFormat;ILjava/io/OutputStream;)Z
+M Landroid/graphics/Bitmap;->createBitmap(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;
+M Landroid/graphics/Bitmap;->getHeight()I
+M Landroid/graphics/Bitmap;->getWidth()I
+M Landroid/graphics/Bitmap;->recycle()V
+M Landroid/graphics/BitmapFactory;->decodeStream(Ljava/io/InputStream;)Landroid/graphics/Bitmap;
+M Landroid/graphics/Canvas;-><init>(Landroid/graphics/Bitmap;)V
+M Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;FFLandroid/graphics/Paint;)V
+M Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;Landroid/graphics/Rect;Landroid/graphics/Rect;Landroid/graphics/Paint;)V
+M Landroid/graphics/Rect;-><init>()V
+M Landroid/graphics/Rect;-><init>(IIII)V
+M Landroid/graphics/Rect;->set(IIII)V
+M Landroid/net/Uri;->toString()Ljava/lang/String;
+M Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
+M Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
+M Landroid/os/Looper;->myLooper()Landroid/os/Looper;
+M Landroid/os/SystemClock;->elapsedRealtime()J
+M Landroid/preference/PreferenceManager;->getDefaultSharedPreferences(Landroid/content/Context;)Landroid/content/SharedPreferences;
+M Landroid/util/Base64;->decode(Ljava/lang/String;I)[B
+M Landroid/util/Base64;->encodeToString([BI)Ljava/lang/String;
+M Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+M Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+M Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+M Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+M Landroid/util/Log;->println(ILjava/lang/String;Ljava/lang/String;)I
+M Landroid/view/View$MeasureSpec;->makeMeasureSpec(II)I
+M Landroid/view/View;->findViewById(I)Landroid/view/View;
+M Landroid/view/View;->getParent()Landroid/view/ViewParent;
+M Landroid/view/View;->getRootView()Landroid/view/View;
+M Landroid/view/View;->layout(IIII)V
+M Landroid/view/View;->measure(II)V
+M Landroid/view/View;->setEnabled(Z)V
+M Landroid/view/ViewGroup$LayoutParams;-><init>(II)V
+M Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
+M Landroid/webkit/WebChromeClient;-><init>()V
+M Landroid/webkit/WebSettings;->setBlockNetworkImage(Z)V
+M Landroid/webkit/WebSettings;->setDomStorageEnabled(Z)V
+M Landroid/webkit/WebSettings;->setJavaScriptEnabled(Z)V
+M Landroid/webkit/WebSettings;->setLoadWithOverviewMode(Z)V
+M Landroid/webkit/WebSettings;->setMixedContentMode(I)V
+M Landroid/webkit/WebSettings;->setUseWideViewPort(Z)V
+M Landroid/webkit/WebSettings;->setUserAgentString(Ljava/lang/String;)V
+M Landroid/webkit/WebView;-><init>(Landroid/content/Context;)V
+M Landroid/webkit/WebView;->addJavascriptInterface(Ljava/lang/Object;Ljava/lang/String;)V
+M Landroid/webkit/WebView;->destroy()V
+M Landroid/webkit/WebView;->getSettings()Landroid/webkit/WebSettings;
+M Landroid/webkit/WebView;->getWebViewClassLoader()Ljava/lang/ClassLoader;
+M Landroid/webkit/WebView;->loadDataWithBaseURL(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+M Landroid/webkit/WebView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+M Landroid/webkit/WebView;->setWebChromeClient(Landroid/webkit/WebChromeClient;)V
+M Landroid/webkit/WebView;->setWebViewClient(Landroid/webkit/WebViewClient;)V
+M Landroid/webkit/WebView;->stopLoading()V
+M Landroid/webkit/WebViewClient;-><init>()V
