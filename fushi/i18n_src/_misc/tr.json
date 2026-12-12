@@ -722,6 +722,7 @@
   "online_source_error_generic": "Kaynak yüklenemedi.",
   "online_source_error_http": "Kaynak bir hata döndürdü (HTTP $code).",
   "online_source_error_network": "Ağ hatası. Bağlantınızı kontrol edip tekrar deneyin.",
+  "online_source_error_shim_missing": "Bu kaynak $member öğesine ihtiyaç duyuyor; bu masaüstü sürümünün Android çalışma zamanında henüz uygulanmadı.",
   "online_source_error_timeout": "Kaynağın yanıt vermesi çok uzun sürdü.",
   "online_source_error_webview_unavailable": "Bu kaynak, masaüstü uygulamasının henüz desteklemediği yerleşik bir tarayıcı (WebView) gerektiriyor.",
   "online_sources_all_header": "Tüm kaynaklar",

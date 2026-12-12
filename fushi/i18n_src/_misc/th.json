@@ -722,6 +722,7 @@
   "online_source_error_generic": "แหล่งโหลดไม่สำเร็จ",
   "online_source_error_http": "แหล่งส่งข้อผิดพลาดกลับมา (HTTP $code)",
   "online_source_error_network": "ข้อผิดพลาดเครือข่าย ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
+  "online_source_error_shim_missing": "แหล่งนี้ต้องใช้ $member ซึ่งยังไม่ได้ถูกนำมาใช้ในรันไทม์ Android ของเวอร์ชันเดสก์ท็อปนี้",
   "online_source_error_timeout": "แหล่งใช้เวลาตอบกลับนานเกินไป",
   "online_source_error_webview_unavailable": "แหล่งนี้ต้องใช้เบราว์เซอร์ในตัว (WebView) ซึ่งแอปเดสก์ท็อปยังไม่รองรับ",
   "online_sources_all_header": "แหล่งทั้งหมด",

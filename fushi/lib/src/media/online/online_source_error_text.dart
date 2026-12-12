@@ -35,6 +35,18 @@ const List<String> _webViewUnavailableMarkers = <String>[
   'kcef',
 ];
 
+/// 桌面 sidecar 的 AndroidCompat 缺了扩展链接的成员（BUG-6055）。
+///
+/// sidecar 把这类 `LinkageError` 归成 `errorKind: shimMissing` 并带上签名，宿主把它变成
+/// `MihonRuntimeException(SHIM_MISSING): <签名>`。以前它落在 `BRIDGE_HTTP_500` 里，界面只剩
+/// 一句「源站返回错误」，而签名只存于 sidecar.log——这一条把签名抬进本地化文案。
+final RegExp _shimMissingMarker = RegExp(r'SHIM_MISSING\b', caseSensitive: false);
+final RegExp _shimMissingMember = RegExp(
+  r'SHIM_MISSING\)?\s*:?\s*(.+)$',
+  caseSensitive: false,
+  dotAll: true,
+);
+
 /// 可剥掉的异常类型前缀（可能叠多层：`Exception: Exception: ...`）。
 ///
 /// 类型名后可带一段括号限定：`MihonRuntimeException(CODE): ...`、
@@ -94,6 +106,13 @@ String describeOnlineSourceError(
 String describeOnlineSourceErrorText(String rawError) {
   final String raw = rawError.trim();
   final String lower = raw.toLowerCase();
+  if (_shimMissingMarker.hasMatch(raw)) {
+    final String signature = _shimMissingMember.firstMatch(raw)?.group(1)?.trim() ?? '';
+    // 没有签名（旧 sidecar / 只有 LinkageError 类型）就退回通用文案，不要拼出半句话。
+    return signature.isEmpty
+        ? t.online_source_error_generic
+        : t.online_source_error_shim_missing(member: signature);
+  }
   if (_webViewUnavailableMarkers.any(lower.contains)) {
     return t.online_source_error_webview_unavailable;
   }

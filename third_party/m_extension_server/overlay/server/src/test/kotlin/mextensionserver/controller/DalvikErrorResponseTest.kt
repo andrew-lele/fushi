@@ -91,4 +91,43 @@ class DalvikErrorResponseTest {
         assertTrue(body["challengeUrl"].isNull)
         assertTrue(body["userAgent"].isNull)
     }
+
+    @Test
+    fun `a member the AndroidCompat shim never implemented is reported as shimMissing`() {
+        // BUG-6055: exactly what the desktop sidecar threw for every scrambled gigaviewer page.
+        val link = NoSuchMethodError("'void android.graphics.Rect.set(int, int, int, int)'")
+        // The interceptor's error arrives wrapped by whichever adapter rethrew it.
+        for (error in listOf<Throwable>(link, RuntimeException("wrapped", link))) {
+            val response = DalvikHandler().errorResponse(error)
+            assertEquals(500, response.status.requestStatus)
+            val body = response.data.use { jacksonObjectMapper().readTree(it) }
+            assertEquals("shimMissing", body["errorKind"].asText())
+            assertEquals(
+                "'void android.graphics.Rect.set(int, int, int, int)'",
+                body["missingMember"].asText(),
+            )
+            // Transport / source-http fields stay out of it: this is neither.
+            assertTrue(body["sourceStatusCode"].isNull)
+            assertEquals(500, body["code"].asInt())
+            // `errorType` is the top frame's class (the wrapper's when an adapter rethrew);
+            // the linkage type itself is only guaranteed to be visible in the stack.
+            assertEquals(error.javaClass.name, body["errorType"].asText())
+            assertTrue(body["stackTrace"].asText().contains("NoSuchMethodError"))
+        }
+    }
+
+    @Test
+    fun `a linkage failure outside the Android framework stays a bridge failure`() {
+        val errors =
+            listOf<Throwable>(
+                NoSuchMethodError("'void com.example.Tool.boom()'"),
+                NoClassDefFoundError("okhttp3/OkHttpClient"),
+                IllegalStateException("HTTP error 502"),
+            )
+        for (error in errors) {
+            val body = DalvikHandler().errorResponse(error).data.use { jacksonObjectMapper().readTree(it) }
+            assertEquals("bridge", body["errorKind"].asText(), "${error.javaClass.simpleName}: ${error.message}")
+            assertTrue(body["missingMember"].isNull, "${error.javaClass.simpleName} was mistaken for a shim gap")
+        }
+    }
 }

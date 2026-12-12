@@ -722,6 +722,7 @@
   "online_source_error_generic": "De bron kon niet worden geladen.",
   "online_source_error_http": "De bron gaf een fout terug (HTTP $code).",
   "online_source_error_network": "Netwerkfout. Controleer je verbinding en probeer het opnieuw.",
+  "online_source_error_shim_missing": "Deze bron heeft $member nodig, dat nog niet is geïmplementeerd in de Android-runtime van deze desktopversie.",
   "online_source_error_timeout": "De bron deed er te lang over om te reageren.",
   "online_source_error_webview_unavailable": "Deze bron heeft een ingebouwde browser (WebView) nodig, die de desktop-app nog niet ondersteunt.",
   "online_sources_all_header": "Alle bronnen",

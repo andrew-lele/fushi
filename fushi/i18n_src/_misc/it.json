@@ -722,6 +722,7 @@
   "online_source_error_generic": "Caricamento della fonte non riuscito.",
   "online_source_error_http": "La fonte ha restituito un errore (HTTP $code).",
   "online_source_error_network": "Errore di rete. Controlla la connessione e riprova.",
+  "online_source_error_shim_missing": "Questa fonte richiede $member, che non è ancora implementato nell'ambiente Android di questa versione desktop.",
   "online_source_error_timeout": "La fonte ha impiegato troppo tempo a rispondere.",
   "online_source_error_webview_unavailable": "Questa fonte richiede un browser integrato (WebView), che l'app desktop non supporta ancora.",
   "online_sources_all_header": "Tutte le fonti",

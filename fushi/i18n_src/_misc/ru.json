@@ -722,6 +722,7 @@
   "online_source_error_generic": "Не удалось загрузить источник.",
   "online_source_error_http": "Источник вернул ошибку (HTTP $code).",
   "online_source_error_network": "Ошибка сети. Проверьте подключение и повторите попытку.",
+  "online_source_error_shim_missing": "Этому источнику требуется $member, который ещё не реализован в среде Android этой десктопной версии.",
   "online_source_error_timeout": "Источник слишком долго не отвечал.",
   "online_source_error_webview_unavailable": "Этому источнику нужен встроенный браузер (WebView), который настольное приложение пока не поддерживает.",
   "online_sources_all_header": "Все источники",

@@ -722,6 +722,7 @@
   "online_source_error_generic": "Không thể tải nguồn.",
   "online_source_error_http": "Nguồn trả về lỗi (HTTP $code).",
   "online_source_error_network": "Lỗi mạng. Kiểm tra kết nối và thử lại.",
+  "online_source_error_shim_missing": "Nguồn này cần $member, thứ chưa được triển khai trong môi trường Android của bản máy tính này.",
   "online_source_error_timeout": "Nguồn phản hồi quá lâu.",
   "online_source_error_webview_unavailable": "Nguồn này cần trình duyệt tích hợp (WebView), ứng dụng máy tính chưa hỗ trợ.",
   "online_sources_all_header": "Tất cả nguồn",

@@ -27,6 +27,33 @@ import mextensionserver.model.FiltersResponse
  */
 private const val MAX_STACK_TRACE_CHARS = 16_000
 
+/**
+ * 链接错误缺的是 Android 框架符号时，返回那个符号；其余返回 null。
+ *
+ * `AndroidCompat` 是手写的 SDK 子集，扩展 dex 按描述符链接，侧车少一个成员就是运行期的
+ * `NoSuchMethodError`。宿主以前把这类失败和普通源站失败一起归进 `bridge`，UI 上只剩
+ * 「The source returned an error (HTTP 500)」，真想定位得去翻 sidecar.log（BUG-6055：
+ * gigaviewer 的 `#scramble` 调 `Rect.set(int,int,int,int)`，整类打乱页全 500）。
+ *
+ * 认法（只做分类，不做结论）：`LinkageError` 的消息——JVM 21 起 `NoSuchMethodError` 的消息
+ * 就是成员签名——或抛出栈里的类名带 `android.`。认错最多退回旧的 `bridge`：`errorType` 与
+ * `stackTrace` 无论认不认得出都照旧在信封里，信息不会因此丢。
+ */
+private fun shimMissingMember(error: Throwable): String? {
+    val linkage =
+        generateSequence(error) { it.cause }
+            .filterIsInstance<LinkageError>()
+            .firstOrNull() ?: return null
+    val message = linkage.message?.trim().orEmpty()
+    val thrower = linkage.stackTrace.firstOrNull()?.let { "${it.className}.${it.methodName}" }.orEmpty()
+    val namesFramework =
+        message.contains("android.") ||
+            message.contains("android/") ||
+            thrower.startsWith("android.")
+    if (!namesFramework) return null
+    return message.ifEmpty { thrower }
+}
+
 class DalvikHandler {
     private val logger = KotlinLogging.logger {}
     private val objectMapper = jacksonObjectMapper()
@@ -118,6 +145,9 @@ class DalvikHandler {
         // Exception messages (including ones mentioning HTTP) are not a protocol.
         val sourceStatusCode =
             (error as? eu.kanade.tachiyomi.network.HttpException)?.code?.takeIf { it in 400..599 }
+        // 侧车自己的类缺成员（`AndroidCompat` 没实现到的那一块）。与源站失败、与宿主桥失败都
+        // 不是一回事：重试无意义，换网络无意义，只有补上那个成员才行。
+        val shimMissing = shimMissingMember(error)
         val status =
             if (sourceStatusCode != null) {
                 NanoHTTPD.Response.Status.lookup(sourceStatusCode)
@@ -143,9 +173,11 @@ class DalvikHandler {
                     "errorKind" to
                         when {
                             challenge != null -> "cloudflare"
+                            shimMissing != null -> "shimMissing"
                             sourceStatusCode != null -> "sourceHttp"
                             else -> "bridge"
                         },
+                    "missingMember" to shimMissing,
                     "sourceStatusCode" to sourceStatusCode,
                     // The host opens a browser at exactly this URL with exactly this
                     // User-Agent; cf_clearance is issued against both.

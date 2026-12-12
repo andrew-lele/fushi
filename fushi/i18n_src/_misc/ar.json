@@ -722,6 +722,7 @@
   "online_source_error_generic": "فشل تحميل المصدر.",
   "online_source_error_http": "أرجع المصدر خطأ (HTTP $code).",
   "online_source_error_network": "خطأ في الشبكة. تحقق من اتصالك وحاول مرة أخرى.",
+  "online_source_error_shim_missing": "يحتاج هذا المصدر إلى $member، وهو غير مُنفَّذ بعد في بيئة أندرويد الخاصة بنسخة سطح المكتب هذه.",
   "online_source_error_timeout": "استغرق المصدر وقتًا طويلًا للاستجابة.",
   "online_source_error_webview_unavailable": "يحتاج هذا المصدر إلى متصفح مدمج (WebView)، وهو ما لا يدعمه تطبيق سطح المكتب بعد.",
   "online_sources_all_header": "جميع المصادر",

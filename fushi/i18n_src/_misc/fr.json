@@ -722,6 +722,7 @@
   "online_source_error_generic": "Échec du chargement de la source.",
   "online_source_error_http": "La source a renvoyé une erreur (HTTP $code).",
   "online_source_error_network": "Erreur réseau. Vérifiez votre connexion et réessayez.",
+  "online_source_error_shim_missing": "Cette source a besoin de $member, qui n'est pas encore implémenté dans l'environnement Android de cette version de bureau.",
   "online_source_error_timeout": "La source a mis trop de temps à répondre.",
   "online_source_error_webview_unavailable": "Cette source nécessite un navigateur intégré (WebView), que l'application de bureau ne prend pas encore en charge.",
   "online_sources_all_header": "Toutes les sources",

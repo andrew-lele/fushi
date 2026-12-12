@@ -722,6 +722,7 @@
   "online_source_error_generic": "来源加载失败。",
   "online_source_error_http": "来源返回错误（HTTP $code）。",
   "online_source_error_network": "网络错误，请检查网络后重试。",
+  "online_source_error_shim_missing": "该来源需要 $member，而此桌面版的 Android 运行时尚未实现它。",
   "online_source_error_timeout": "来源响应超时。",
   "online_source_error_webview_unavailable": "这个来源需要内置浏览器（WebView），桌面版暂不支持。",
   "online_sources_all_header": "全部来源",

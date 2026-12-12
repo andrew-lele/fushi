@@ -31,6 +31,12 @@ const int kMihonSourceImageMaxBytes = 32 * 1024 * 1024;
 /// （刚起 / 刚重启）。宿主把 APK 原样上传一次再重发同一个调用（manga-28）。
 const String kMihonApkNotRegisteredCode = 'APK_NOT_REGISTERED';
 
+/// sidecar 回 `{"errorKind":"shimMissing","missingMember":"..."}`：扩展链接了一个桌面
+/// `AndroidCompat` 还没实现的 Android 成员（BUG-6055：gigaviewer 的 `#scramble` 调
+/// `Rect.set(int,int,int,int)`）。重试、换网络、重装扩展都没用——以前它会落进
+/// `BRIDGE_HTTP_500`，界面只剩「源站返回错误」，真相得去翻 sidecar.log。
+const String kMihonShimMissingCode = 'SHIM_MISSING';
+
 /// 读取漫画源封面时按“无进度”计时，而不是从请求开始固定倒数。
 ///
 /// [Stream.timeout] 会在每个数据块到达后重置计时器，所以慢速但仍在持续返回数据的
@@ -811,6 +817,16 @@ class DesktopMihonRuntime extends MihonBridgeRuntime
             'M-Extension-Server has not received this extension APK yet',
       );
     }
+    // 扩展链接到桌面 AndroidCompat 没实现的成员：既不是源站失败，也不是桥传输失败。
+    // message 就是那个成员签名——要展示的那句话由 online_source_error_text 本地化拼，
+    // 这里只负责把签名抬到用户看得见的地方（以前它只堆在 sidecar.log 里）。
+    if (kind == _kShimMissingKind) {
+      return MihonRuntimeException(
+        kMihonShimMissingCode,
+        error['missingMember']?.toString().trim() ?? '',
+        details: _errorDetails(error),
+      );
+    }
     // sidecar 的 CloudflareInterceptor 认出了拦截页：把被拦 URL 与实际发出的 UA
     // 原样带上，解题页要用同一个 UA 打开同一个地址，cf_clearance 才对得上。
     if (kind == 'cloudflare') {
@@ -1077,6 +1093,9 @@ class DesktopMihonRuntime extends MihonBridgeRuntime
 }
 
 const String _kApkUnknownKind = 'apkUnknown';
+
+/// sidecar `DalvikHandler` 的一类 `errorKind`：链接错误缺的是 `android.*` 成员。
+const String _kShimMissingKind = 'shimMissing';
 
 /// sidecar 进程状态（[DesktopMihonRuntime._state]）。
 sealed class _SidecarState {

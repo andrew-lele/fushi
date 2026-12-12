@@ -722,6 +722,7 @@
   "online_source_error_generic": "來源載入失敗。",
   "online_source_error_http": "來源返回錯誤（HTTP $code）。",
   "online_source_error_network": "網絡錯誤，請檢查網絡後重試。",
+  "online_source_error_shim_missing": "此來源需要 $member，而此桌面版的 Android 執行環境尚未實作它。",
   "online_source_error_timeout": "來源回應逾時。",
   "online_source_error_webview_unavailable": "這個來源需要內置瀏覽器（WebView），桌面版暫不支援。",
   "online_sources_all_header": "全部來源",

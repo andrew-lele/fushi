@@ -722,6 +722,7 @@
   "online_source_error_generic": "Die Quelle konnte nicht geladen werden.",
   "online_source_error_http": "Die Quelle hat einen Fehler zurückgegeben (HTTP $code).",
   "online_source_error_network": "Netzwerkfehler. Prüfe deine Verbindung und versuche es erneut.",
+  "online_source_error_shim_missing": "Diese Quelle benötigt $member – das ist in der Android-Laufzeit dieser Desktop-Version noch nicht umgesetzt.",
   "online_source_error_timeout": "Die Quelle hat zu lange zum Antworten gebraucht.",
   "online_source_error_webview_unavailable": "Diese Quelle benötigt einen integrierten Browser (WebView), den die Desktop-App noch nicht unterstützt.",
   "online_sources_all_header": "Alle Quellen",

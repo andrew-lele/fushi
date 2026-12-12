@@ -722,6 +722,7 @@
   "online_source_error_generic": "Sumber gagal dimuat.",
   "online_source_error_http": "Sumber mengembalikan galat (HTTP $code).",
   "online_source_error_network": "Galat jaringan. Periksa koneksi Anda dan coba lagi.",
+  "online_source_error_shim_missing": "Sumber ini membutuhkan $member, yang belum diterapkan di runtime Android versi desktop ini.",
   "online_source_error_timeout": "Sumber terlalu lama merespons.",
   "online_source_error_webview_unavailable": "Sumber ini memerlukan browser bawaan (WebView), yang belum didukung aplikasi desktop.",
   "online_sources_all_header": "Semua sumber",

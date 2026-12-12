@@ -135,6 +135,29 @@ void main() {
       );
     });
 
+    // BUG-6055：桌面 AndroidCompat 缺成员时，签名必须进到用户能看到的这一句里，
+    // 而不是继续伪装成「The source returned an error (HTTP 500)」。
+    test('桌面 sidecar 缺 AndroidCompat 成员：签名进到本地化文案里', () {
+      const String signature =
+          "'void android.graphics.Rect.set(int, int, int, int)'";
+      expect(
+        describeOnlineSourceErrorText(
+          'OnlineMangaUnavailable(OnlineMangaUnavailableReason.runtimeFailure): '
+          'MihonRuntimeException(SHIM_MISSING): $signature',
+        ),
+        t.online_source_error_shim_missing(member: signature),
+      );
+    });
+
+    test('没有签名时退回通用文案，不拼出半句话', () {
+      expect(
+        describeOnlineSourceErrorText(
+          'MihonRuntimeException(SHIM_MISSING): ',
+        ),
+        t.online_source_error_generic,
+      );
+    });
+
     test('包装异常的 toString 前缀被剥掉，留下源自己的说明', () {
       expect(
         describeOnlineSourceErrorText(

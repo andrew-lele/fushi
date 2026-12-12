@@ -722,6 +722,7 @@
   "online_source_error_generic": "The source failed to load.",
   "online_source_error_http": "The source returned an error (HTTP $code).",
   "online_source_error_network": "Network error. Check your connection and try again.",
+  "online_source_error_shim_missing": "This source needs $member, which this desktop build's Android runtime doesn't implement yet.",
   "online_source_error_timeout": "The source took too long to respond.",
   "online_source_error_webview_unavailable": "This source needs a built-in browser (WebView), which the desktop app doesn't support yet.",
   "online_sources_all_header": "All sources",

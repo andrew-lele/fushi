@@ -73,4 +73,34 @@ void main() {
       }
     },
   );
+
+  // BUG-6055：桌面 sidecar 的 AndroidCompat 缺扩展链接的成员时，以前一律落成
+  // BRIDGE_HTTP_500 + 「源站返回错误」，签名只躺在 sidecar.log 里。这条钉住「签名必须
+  // 出现在用户能看到的文案里」，以及它不能被误当成源站/传输失败。
+  test('a shim gap names the missing member instead of HTTP 500', () {
+    const String missing =
+        "'void android.graphics.Rect.set(int, int, int, int)'";
+    final MihonRuntimeException error = decode(500, <String, Object>{
+      'errorKind': 'shimMissing',
+      'missingMember': missing,
+      'errorType': 'java.lang.NoSuchMethodError',
+      'error': 'missing method',
+      'stackTrace': 'shim fixture stack',
+    });
+    expect(error.code, kMihonShimMissingCode);
+    // message 只装签名：给人看的那一句由 online_source_error_text 本地化拼，
+    // 这里保证签名完整地活着（不被折行、不被前缀吃掉）。
+    expect(error.message, missing);
+    expect(error.toString(), isNot(contains('HTTP 500')));
+    expect(error.details, contains('shim fixture stack'));
+  });
+
+  test('a shim gap without a signature still avoids looking like a source failure', () {
+    final MihonRuntimeException error = decode(500, <String, Object>{
+      'errorKind': 'shimMissing',
+      'errorType': 'java.lang.LinkageError',
+    });
+    expect(error.code, kMihonShimMissingCode);
+    expect(error.message, isEmpty);
+  });
 }

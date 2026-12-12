@@ -722,6 +722,7 @@
   "online_source_error_generic": "소스를 불러오지 못했습니다.",
   "online_source_error_http": "소스에서 오류를 반환했습니다(HTTP $code).",
   "online_source_error_network": "네트워크 오류입니다. 연결을 확인하고 다시 시도하세요.",
+  "online_source_error_shim_missing": "이 소스는 $member 이(가) 필요하지만, 이 데스크톱 빌드의 Android 런타임에는 아직 구현되어 있지 않습니다.",
   "online_source_error_timeout": "소스 응답 시간이 너무 오래 걸렸습니다.",
   "online_source_error_webview_unavailable": "이 소스에는 내장 브라우저(WebView)가 필요하며, 데스크톱 앱에서는 아직 지원하지 않습니다.",
   "online_sources_all_header": "모든 소스",
